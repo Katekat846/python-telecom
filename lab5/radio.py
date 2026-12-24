@@ -44,3 +44,28 @@ class Visualizer:
         plt.grid()
         plt.savefig(filename)
         plt.close()
+
+
+if __name__ == "__main__":
+    time = np.linspace(0, 1, 1000)
+    signal_freq = 5    # частота сигнала
+    carrier_freq = 50  # частота несущей
+
+    generator = SignalGenerator(signal_freq)
+    signal = generator.generate(time)
+
+    modulator = Modulator(carrier_freq)
+    am_signal = modulator.am_modulate(signal, time)
+    fm_signal = modulator.fm_modulate(signal, time)
+    noisy_signal = modulator.add_noise(am_signal)
+
+    visualizer = Visualizer()
+    plots = [
+        (signal, "Original Signal", "original.png"),
+        (am_signal, "AM Signal", "am.png"),
+        (fm_signal, "FM Signal", "fm.png"),
+        (noisy_signal, "AM Signal with noise", "am_noise.png"),
+    ]
+    for data, title, filename in plots:
+        visualizer.save_plot(time, data, filename)
+        visualizer.plot_signal(time, data, title)
